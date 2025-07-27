@@ -1,0 +1,48 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="row">
+  <div class="col-8">
+    <h3>Edit your Listing</h3>
+    <form 
+  method="POST" 
+  action="/listings/<%= listing._id %>?_method=PUT" 
+  enctype="multipart/form-data"
+>
+  <div class="mb-3">
+    <label for="title" class="form-label"><b>Title</b></label>
+    <input id="title" name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required />
+  </div>
+
+  <div class="mb-3">
+    <label for="description" class="form-label"><b>Description</b></label>
+    <textarea id="description" name="listing[description]" class="form-control" required><%= listing.description %></textarea>
+  </div>
+
+<div class = "mb-3">
+  Original Listing Image</br> 
+  <img src="<%= listing.image.url %> "/>
+  </div>
+
+
+  <div class="mb-3">
+    <label for="image" class="form-label"><b>Upload New Image</b></label>
+    <input name="image" type="file" class="form-control" accept="image/*" />
+  </div>
+
+  <div class="mb-3">
+    <label for="price" class="form-label"><b>Price</b></label>
+    <input id="price" name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" required />
+  </div>
+
+  <div class="mb-3">
+    <label for="country" class="form-label"><b>Country</b></label>
+    <input id="country" name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" required />
+  </div>
+
+  <div class="mb-3">
+    <label for="location" class="form-label"><b>Location</b></label>
+    <input id="location" name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" required />
+  </div>
+
+  <button class="btn btn-dark">Update</button>
+</form>
